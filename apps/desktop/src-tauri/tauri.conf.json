@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Gaming Club System",
+  "version": "0.1.0",
+  "identifier": "com.gamingclub.system",
+  "build": {
+    "beforeDevCommand": "npm --workspace @gaming-club/web run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --workspace @gaming-club/web run build",
+    "frontendDist": "../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Gaming Club System",
+        "width": 1440,
+        "height": 960,
+        "minWidth": 1200,
+        "minHeight": 760
+      }
+    ]
+  }
+}

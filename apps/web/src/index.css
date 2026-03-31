@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at top left, rgba(239, 127, 59, 0.14), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(125, 216, 210, 0.16), transparent 22%),
+    linear-gradient(135deg, #0b0d10 0%, #101113 50%, #151922 100%);
+}
+
+body {
+  @apply min-h-screen bg-base text-ink font-body antialiased;
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+.panel {
+  @apply rounded-[28px] border border-white/10 bg-panel/90 shadow-panel backdrop-blur;
+}
+
+.metric-card {
+  @apply panel p-5 transition-transform duration-200 hover:-translate-y-1;
+}
+
+.grid-shell {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+  .grid-shell {
+    grid-template-columns: 1fr;
+  }
+}
