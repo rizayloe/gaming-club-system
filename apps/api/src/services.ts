@@ -1,4 +1,4 @@
-import { calculateSessionCharge, resolveHourlyRate, type PricingConfig } from "@gaming-club/shared";
+import { calculateSessionCharge, resolveHourlyRate, type GlobalSettings, type PricingConfig } from "@gaming-club/shared";
 import { query } from "./db.js";
 
 export async function getDefaultPricing(): Promise<PricingConfig> {
@@ -24,9 +24,51 @@ export async function getDefaultPricing(): Promise<PricingConfig> {
   };
 }
 
-export async function getCurrentHourlyRate() {
-  const pricing = await getDefaultPricing();
-  return resolveHourlyRate(new Date(), pricing);
+export async function getSettings(): Promise<GlobalSettings> {
+  const result = await query<{
+    currency_code: "MAD" | "USD";
+    default_hourly_rate: string;
+    day_pricing_enabled: boolean;
+    night_pricing_enabled: boolean;
+  }>(
+    `SELECT currency_code, default_hourly_rate, day_pricing_enabled, night_pricing_enabled
+     FROM settings
+     ORDER BY created_at ASC
+     LIMIT 1`
+  );
+  const row = result.rows[0];
+  return {
+    currencyCode: row.currency_code,
+    defaultHourlyRate: Number(row.default_hourly_rate),
+    dayPricingEnabled: row.day_pricing_enabled,
+    nightPricingEnabled: row.night_pricing_enabled
+  };
+}
+
+export async function getCurrentHourlyRate(deviceId?: string) {
+  const [pricing, settings] = await Promise.all([getDefaultPricing(), getSettings()]);
+  const effectivePricing: PricingConfig = {
+    ...pricing,
+    baseHourlyRate: settings.defaultHourlyRate
+  };
+  let resolvedRate = resolveHourlyRate(new Date(), effectivePricing);
+
+  if (!settings.nightPricingEnabled) {
+    resolvedRate = settings.defaultHourlyRate;
+  }
+
+  if (deviceId) {
+    const device = await query<{ hourly_rate_override: string | null }>(
+      "SELECT hourly_rate_override FROM devices WHERE id = $1",
+      [deviceId]
+    );
+    const override = device.rows[0]?.hourly_rate_override;
+    if (override !== null && override !== undefined) {
+      resolvedRate = Number(override);
+    }
+  }
+
+  return resolvedRate;
 }
 
 export async function computeRunningCharge(sessionId: string) {

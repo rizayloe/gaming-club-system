@@ -32,6 +32,10 @@ body {
   gap: 1.5rem;
 }
 
+.input {
+  @apply w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 outline-none;
+}
+
 @media (max-width: 1200px) {
   .grid-shell {
     grid-template-columns: 1fr;

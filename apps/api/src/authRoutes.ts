@@ -22,11 +22,17 @@ authRouter.post("/login", async (req, res) => {
     full_name: string;
     password_hash: string;
     role: "admin" | "staff";
+    is_active: boolean;
   }>("SELECT * FROM users WHERE username = $1", [parsed.data.username]);
 
   const user = result.rows[0];
   if (!user || !(await verifyPassword(parsed.data.password, user.password_hash))) {
     res.status(401).json({ message: "Invalid credentials" });
+    return;
+  }
+
+  if (!user.is_active) {
+    res.status(403).json({ message: "Account is disabled" });
     return;
   }
 

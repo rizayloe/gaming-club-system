@@ -1,4 +1,4 @@
-import type { PricingConfig } from "./types";
+import type { CurrencyCode, PricingConfig } from "./types";
 
 export const DEFAULT_PRICING: PricingConfig = {
   baseHourlyRate: 18,
@@ -36,4 +36,9 @@ export function calculateSessionCharge(
 ): number {
   const activeSeconds = Math.max(0, Math.floor((now.getTime() - startedAt.getTime()) / 1000) - pausedSeconds);
   return Number(((activeSeconds / 3600) * hourlyRate).toFixed(2));
+}
+
+export function formatCurrency(value: number, currencyCode: CurrencyCode) {
+  const rounded = Number(value.toFixed(2));
+  return `${rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(2)} ${currencyCode}`;
 }

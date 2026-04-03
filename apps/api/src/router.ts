@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { query } from "./db.js";
+import { adminRouter } from "./adminRoutes.js";
 import { analyticsRouter } from "./analyticsRoutes.js";
 import { authRouter } from "./authRoutes.js";
 import { devicesRouter } from "./deviceRoutes.js";
@@ -18,3 +19,4 @@ router.use("/devices", devicesRouter);
 router.use("/sessions", sessionsRouter);
 router.use("/pos", posRouter);
 router.use("/analytics", analyticsRouter);
+router.use("/admin", adminRouter);

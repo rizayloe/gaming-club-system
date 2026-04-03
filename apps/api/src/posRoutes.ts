@@ -9,7 +9,7 @@ import { broadcast } from "./ws.js";
 export const posRouter = Router();
 
 posRouter.get("/products", requireAuth, async (_req, res) => {
-  const result = await query("SELECT * FROM products ORDER BY category, name");
+  const result = await query("SELECT * FROM products WHERE is_active = true ORDER BY category, name");
   res.json(result.rows);
 });
 
@@ -58,12 +58,12 @@ posRouter.post("/checkout", requireAuth, async (req, res) => {
   }
 
   for (const item of parsed.data.items) {
-    const productResult = await query<{ id: string; name: string; unit_price: string; stock_quantity: number }>(
-      "SELECT id, name, unit_price, stock_quantity FROM products WHERE id = $1",
+    const productResult = await query<{ id: string; name: string; unit_price: string; stock_quantity: number; is_active: boolean }>(
+      "SELECT id, name, unit_price, stock_quantity, is_active FROM products WHERE id = $1",
       [item.productId]
     );
     const product = productResult.rows[0];
-    if (!product || product.stock_quantity < item.quantity) {
+    if (!product || !product.is_active || product.stock_quantity < item.quantity) {
       res.status(400).json({ message: `Insufficient stock for product ${item.productId}` });
       return;
     }

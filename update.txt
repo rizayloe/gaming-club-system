@@ -1,0 +1,159 @@
+You are a senior full-stack engineer and SaaS product architect.
+
+Your task is to extend the existing gaming club management system by adding a complete ADMIN MANAGEMENT PANEL.
+
+The system already includes:
+- Device floor (stations)
+- Session timer
+- POS system
+- Dashboard
+
+Now implement the following advanced admin features:
+
+---
+
+# 👥 STAFF MANAGEMENT
+
+Create a full CRUD system for staff:
+
+## Features:
+- Add new staff member
+  - name
+  - username
+  - password (hashed)
+  - role (admin or staff)
+- List all staff
+- Edit staff info
+- Delete staff
+- Enable/disable staff account
+
+## Rules:
+- Only admin can access this section
+- Staff cannot delete admin accounts
+- Use secure authentication (JWT)
+
+---
+
+# 🖥️ STATION (DEVICE) MANAGEMENT
+
+Admin must be able to manage gaming stations:
+
+## Features:
+- Add new station:
+  - name (PS5 Alpha, PC Arena 01…)
+  - type (PS5, PS4, PC)
+  - hourly price
+- Edit station
+- Delete station
+- Toggle availability
+
+## Rules:
+- Cannot delete a station with active session
+- Show confirmation before delete
+
+---
+
+# 💰 PRICING CONTROL SYSTEM
+
+## Hourly Pricing:
+- Admin can set:
+  - default hourly price
+  - per-device price override
+  - day/night pricing (optional)
+
+## Snacks & Products:
+- Add product:
+  - name
+  - price
+  - stock
+- Edit product
+- Delete product
+- Update stock
+
+---
+
+# 💱 CURRENCY SYSTEM (IMPORTANT)
+
+Change the system from USD ($) to Moroccan Dirham (MAD).
+
+## Requirements:
+- Replace all "$" with "MAD"
+- Format prices like:
+  - 10 MAD
+  - 25 MAD
+- Store values as numbers in DB (no currency symbol)
+- Create a global currency config
+
+Optional:
+- Allow switching currency in future (MAD / USD)
+
+---
+
+# 🎛️ ADMIN DASHBOARD UI
+
+Create a new "Admin Panel" section:
+
+## Pages:
+- Staff Management
+- Station Management
+- Pricing Settings
+- Product Management
+
+## UI Requirements:
+- Clean modern dashboard (like Stripe)
+- Tables with edit/delete buttons
+- Modal forms for create/edit
+- Toast notifications (success/error)
+- Confirmation dialogs before delete
+
+---
+
+# 🔐 PERMISSIONS SYSTEM
+
+- Admin: full access
+- Staff: limited (no settings access)
+
+Protect routes:
+- Backend middleware for role checking
+- Frontend route guards
+
+---
+
+# 🧩 BACKEND
+
+- Create REST API:
+  - /admin/staff
+  - /admin/stations
+  - /admin/products
+  - /admin/settings
+
+- Use validation (Joi or similar)
+- Use clean architecture
+
+---
+
+# 🗄️ DATABASE
+
+Update schema:
+- staff table
+- stations table (add price)
+- products table
+- settings table (currency, default price)
+
+---
+
+# ⚡ IMPORTANT
+
+- Do NOT break existing features
+- Keep code clean and modular
+- Make everything production-ready
+- Use best practices
+
+---
+
+Now:
+1. Update database schema
+2. Create backend APIs
+3. Build frontend admin UI
+4. Integrate everything
+
